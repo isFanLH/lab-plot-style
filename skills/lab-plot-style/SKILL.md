@@ -15,7 +15,7 @@ description: 按课题组统一规范绘制科研数据图（折线、散点、�
    - Python：导入 `scripts/lab_style.py`，不要另写一套样式。
    - Origin：读 `references/origin.md`，给出逐步设置。
 4. **检查。** 打开导出的 PNG 看一遍，对照文末清单。
-5. **交付。** 给出 PDF、600 dpi PNG 和画图代码。代码要和 `lab_style.py` 放在一起才能运行，两个文件都要给。
+5. **交付。** 给出 600 dpi PNG 和画图代码；用户要 PDF 时才另外导出。代码要和 `lab_style.py` 放在一起才能运行，两个文件都要给。
 
 ## Python 用法
 
@@ -29,7 +29,7 @@ ls.line(ax, x, y1, label="Theory")          # 黑色实线
 ls.ring(ax, x, y2, label="Simulation")      # 红色空心圆
 ax.set(xlabel="Time (s)", ylabel="Frequency (Hz)")
 ls.legend_top(ax, ncol=2)
-ls.save(fig, "fig1")                        # fig1.pdf 和 fig1.png
+ls.save(fig, "fig1")                        # fig1.png；要 PDF 时加 pdf=True
 ```
 
 | 函数 | 作用 |
@@ -40,7 +40,7 @@ ls.save(fig, "fig1")                        # fig1.pdf 和 fig1.png
 | `group(ax, x, y, i)` | 第 i 组散点，i 取 0、1、2，颜色和形状都不同 |
 | `band(ax, y0, y1)` | 灰色区间，如带隙 |
 | `legend_top(ax, ncol)` | 图例放在坐标框上方 |
-| `save(fig, name)` | 导出 PDF 和 600 dpi PNG |
+| `save(fig, name, pdf=False)` | 导出 600 dpi PNG；`pdf=True` 时另存 PDF |
 
 双图并排用 `new_fig(ncols=2, width=140, height=75)`。
 

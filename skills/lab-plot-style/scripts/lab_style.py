@@ -71,7 +71,8 @@ def legend_top(ax, ncol=3):
                      ncol=ncol, borderaxespad=0.2)
 
 
-def save(fig, name):
-    """导出 name.pdf 和 600 dpi 的 name.png。"""
-    fig.savefig(f"{name}.pdf")
+def save(fig, name, pdf=False):
+    """导出 600 dpi 的 name.png；需要矢量图时传 pdf=True，另存 name.pdf。"""
     fig.savefig(f"{name}.png")
+    if pdf:
+        fig.savefig(f"{name}.pdf")
